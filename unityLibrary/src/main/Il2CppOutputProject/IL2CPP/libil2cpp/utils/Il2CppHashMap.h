@@ -4,8 +4,10 @@
 #pragma push_macro("GROUP_SIZE")
 #undef GROUP_SIZE
 #if IL2CPP_USE_SPARSEHASH
+#include "../../external/sparsepp/spp.h"
 #include "../../external/google/sparsehash/sparse_hash_map.h"
 #else
+#include "../../external/sparsepp/spp.h"
 #include "../../external/google/sparsehash/dense_hash_map.h"
 #endif
 #pragma pop_macro("GROUP_SIZE")
@@ -15,18 +17,18 @@
 #include "os/FastReaderReaderWriterLock.h"
 
 template<class Key, class T,
-         class HashFcn = SPARSEHASH_HASH<Key>,
+         class HashFcn = SPP_NAMESPACE::spp_hash<Key>,
          class EqualKey = std::equal_to<Key>,
          class Alloc = GOOGLE_NAMESPACE::libc_allocator_with_realloc<std::pair<const KeyWrapper<Key>, T> > >
 #if IL2CPP_USE_SPARSEHASH
-class Il2CppHashMap : public GOOGLE_NAMESPACE::sparse_hash_map<KeyWrapper<Key>, T, HashFcn, typename KeyWrapper<Key>::template EqualsComparer<EqualKey>, Alloc>
+class Il2CppHashMap : public SPP_NAMESPACE::sparse_hash_map<KeyWrapper<Key>, T, HashFcn, typename KeyWrapper<Key>::template EqualsComparer<EqualKey>, Alloc>
 #else
 class Il2CppHashMap : public GOOGLE_NAMESPACE::dense_hash_map<KeyWrapper<Key>, T, HashFcn, typename KeyWrapper<Key>::template EqualsComparer<EqualKey>, Alloc>
 #endif
 {
 private:
 #if IL2CPP_USE_SPARSEHASH
-    typedef GOOGLE_NAMESPACE::sparse_hash_map<KeyWrapper<Key>, T, HashFcn, typename KeyWrapper<Key>::template EqualsComparer<EqualKey>, Alloc> Base;
+    typedef SPP_NAMESPACE::sparse_hash_map<KeyWrapper<Key>, T, HashFcn, typename KeyWrapper<Key>::template EqualsComparer<EqualKey>, Alloc> Base;
 #else
     typedef GOOGLE_NAMESPACE::dense_hash_map<KeyWrapper<Key>, T, HashFcn, typename KeyWrapper<Key>::template EqualsComparer<EqualKey>, Alloc> Base;
 #endif
@@ -68,7 +70,7 @@ public:
 };
 
 template<class Key, class T,
-         class HashFcn = SPARSEHASH_HASH<Key>,
+         class HashFcn = SPP_NAMESPACE::spp_hash<Key>,
          class EqualKey = std::equal_to<Key>,
          class Alloc = GOOGLE_NAMESPACE::libc_allocator_with_realloc<std::pair<const KeyWrapper<Key>, T> > >
 class Il2CppReaderWriterLockedHashMap

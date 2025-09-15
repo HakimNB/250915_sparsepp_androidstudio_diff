@@ -4,8 +4,10 @@
 #pragma push_macro("GROUP_SIZE")
 #undef GROUP_SIZE
 #if IL2CPP_USE_SPARSEHASH
+#include "../../external/sparsepp/spp.h"
 #include "../../external/google/sparsehash/sparse_hash_set.h"
 #else
+#include "../../external/sparsepp/spp.h"
 #include "../../external/google/sparsehash/dense_hash_set.h"
 #endif
 #pragma pop_macro("GROUP_SIZE")
@@ -14,18 +16,18 @@
 #include "os/FastReaderReaderWriterLock.h"
 
 template<class Value,
-         class HashFcn = SPARSEHASH_HASH<Value>,
+         class HashFcn = SPP_NAMESPACE::spp_hash<Value>,
          class EqualKey = std::equal_to<Value>,
          class Alloc = GOOGLE_NAMESPACE::libc_allocator_with_realloc<KeyWrapper<Value> > >
 #if IL2CPP_USE_SPARSEHASH
-class Il2CppHashSet : public GOOGLE_NAMESPACE::sparse_hash_set<KeyWrapper<Value>, HashFcn, typename KeyWrapper<Value>::template EqualsComparer<EqualKey>, Alloc>
+class Il2CppHashSet : public SPP_NAMESPACE::sparse_hash_set<KeyWrapper<Value>, HashFcn, typename KeyWrapper<Value>::template EqualsComparer<EqualKey>, Alloc>
 #else
 class Il2CppHashSet : public GOOGLE_NAMESPACE::dense_hash_set<KeyWrapper<Value>, HashFcn, typename KeyWrapper<Value>::template EqualsComparer<EqualKey>, Alloc>
 #endif
 {
 private:
 #if IL2CPP_USE_SPARSEHASH
-    typedef GOOGLE_NAMESPACE::sparse_hash_set<KeyWrapper<Value>, HashFcn, typename KeyWrapper<Value>::template EqualsComparer<EqualKey>, Alloc> Base;
+    typedef SPP_NAMESPACE::sparse_hash_set<KeyWrapper<Value>, HashFcn, typename KeyWrapper<Value>::template EqualsComparer<EqualKey>, Alloc> Base;
 #else
     typedef GOOGLE_NAMESPACE::dense_hash_set<KeyWrapper<Value>, HashFcn, typename KeyWrapper<Value>::template EqualsComparer<EqualKey>, Alloc> Base;
 #endif
@@ -62,7 +64,7 @@ public:
 };
 
 template<class Value,
-         class HashFcn = SPARSEHASH_HASH<Value>,
+         class HashFcn = SPP_NAMESPACE::spp_hash<Value>,
          class EqualKey = std::equal_to<Value>,
          class Alloc = GOOGLE_NAMESPACE::libc_allocator_with_realloc<KeyWrapper<Value> > >
 class Il2CppReaderWriterLockedHashSet
